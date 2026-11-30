@@ -8,9 +8,9 @@
         "preview": "astro preview"
     },
     "dependencies": {
-        "@astrojs/starlight": "^0.43.0",
+        "@astrojs/starlight": "^0.43.2",
         "@silarhi/docs-kit": "^0.10.1",
-        "astro": "^7.4.7"
+        "astro": "^7.4.13"
     },
     "packageManager": "pnpm@12.23.0"
 }
