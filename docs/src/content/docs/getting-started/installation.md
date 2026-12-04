@@ -8,8 +8,9 @@ sidebar:
 ## Requirements
 
 - PHP 8.2+
+- The `ctype` extension (`ext-ctype`), enabled by default in PHP
 
-The library has no other runtime dependency: no extension, no framework.
+The library has no other runtime dependency: no other extension, no framework.
 
 ## Installation
 
