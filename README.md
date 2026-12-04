@@ -42,7 +42,7 @@
 
 ## Features
 
-- **Zero dependencies** — only PHP is required, nothing else gets pulled into your project.
+- **Zero dependencies** — only PHP and its `ctype` extension are required, nothing else gets pulled into your project.
 - **CFONB 120 statements** — `Statement` objects with opening/closing balances (`01`/`07`), operations (`04`) and their details (`05`).
 - **CFONB 240 transfers** — `Transfer` objects with a header (`31`), transactions (`34`) and a total (`39`).
 - **Signed amounts** — CFONB 120 decimals and sign characters are decoded: credits are positive, debits are negative.
@@ -60,6 +60,7 @@
 ## Requirements
 
 - PHP 8.2+
+- The `ctype` extension (`ext-ctype`), enabled by default in PHP
 
 ## Installation
 
