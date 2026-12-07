@@ -179,11 +179,27 @@ Files that parsed with 6.4 can now throw a `ParseException`: every case below us
 
 - Drop support for php 8.1
 
+## [5.1.0] - 2024-11-11
+
+### Added
+
+- PHP 8.4 support: `composer.json` requires PHP `>=8.1` instead of a list of versions
+
+### Fixed
+
+- Files with Windows line endings (CRLF) are parsed: `FileParser` turns `\r\n` into `\n` before splitting the lines (#270)
+
 ## [5.0.0] - 2023-12-02
 
 ### Added
 
 - Add a strict mode parameter
+
+## [4.1.0] - 2023-09-14
+
+### Added
+
+- PHP 8.3 support
 
 ## [4.0.0] - 2023-04-03
 
@@ -197,6 +213,98 @@ Files that parsed with 6.4 can now throw a `ParseException`: every case below us
 
 - Bump minimal php version to 8.0
 
+## [2.2.0] - 2022-02-15
+
+### Changed
+
+- The `ParseException` thrown when a line does not match its format quotes the line: `Regex does not match the line "…"`
+
+### Fixed
+
+- A `01` line (old balance) whose unused zones before and after the currency code are filled is parsed instead of
+  rejected
+
+## [2.1.2] - 2021-08-19
+
+### Fixed
+
+- A `05` line (operation detail) with empty additional information is parsed:
+  `OperationDetail::getAdditionalInformations()` returns `null` (#22)
+- A `01` line (old balance) whose reserved characters 8 to 11 are filled is parsed instead of rejected (#21)
+
+## [2.1.1] - 2021-05-10
+
+### Added
+
+- `Cfonb120Reader` and `Cfonb240Reader` take an optional `FileParser`, to read files with a parser of your own
+
+## [2.1.0] - 2021-02-01
+
+### Added
+
+- CFONB 240 files: `Cfonb240Reader` reads their transfers (#12)
+- `CfonbReader`, with `parseCfonb120()` and `parseCfonb240()` (#14)
+- `FileParser`, which splits a file into the lines the readers parse (#11)
+
+## [2.0.1] - 2021-01-29
+
+### Removed
+
+- **BC break:** `AbstractReader`: `Cfonb120Reader` no longer extends it
+
+## [2.0.0] - 2020-12-04
+
+### Added
+
+- PHP 8 support
+- `Statement::hasOldBalance()` and `Statement::hasNewBalance()`
+
+### Changed
+
+- **BC break:** `Cfonb120Reader::parse()` takes a `string` and returns the statements; `getStatements()` is removed
+- **BC break:** `Balance`, `Operation` and `OperationDetail` are built by their constructors and have no setters any more
+- **BC break:** `Statement::getOldBalance()` and `Statement::getNewBalance()` return a `Balance`, and throw a
+  `BalanceUnavailableException` when the statement has none, instead of returning `null`
+- **BC break:** `Operation::getDetails()` returns all the details of the operation, and `getAllDetails()` is removed;
+  `addDetails()` replaces `setDetails()`
+
+### Fixed
+
+- A CFONB 120 file without line breaks, as CIC sends them, is split into 120-character lines and parsed
+
+## [1.1.0] - 2020-10-13
+
+### Changed
+
+- An operation can have several `05` lines (operation details): `Operation::getAllDetails()` returns them all, and
+  `Operation::getDetails()` the first one. A second detail no longer throws a `ParseException`
+- Empty lines are skipped
+- The `ParseException` thrown for a line no parser reads quotes the line between `"` instead of `###`
+
+### Fixed
+
+- A `01` line (old balance) whose last 50 reserved characters are filled is parsed instead of rejected (#1)
+
+## [1.0.2] - 2020-04-23
+
+### Fixed
+
+- A `05` line (operation detail) is attached to the operation right above it, instead of the first operation with the
+  same internal code; `Statement::getOperation()` is removed
+
+## [1.0.1] - 2020-04-23
+
+### Fixed
+
+- An operation with an empty exempt code is parsed: `Operation::getExemptCode()` returns `null`
+
+## [1.0.0] - 2020-04-17
+
+### Added
+
+- `Cfonb120Reader`, which reads CFONB 120 bank statements into `Statement`, `Balance`, `Operation` and
+  `OperationDetail` objects, with their dates as `DateTimeImmutable`
+
 [6.7.1]: https://github.com/silarhi/cfonb-parser/compare/6.7.0...6.7.1
 [6.7.0]: https://github.com/silarhi/cfonb-parser/compare/6.6.0...6.7.0
 [6.6.0]: https://github.com/silarhi/cfonb-parser/compare/6.5.0...6.6.0
@@ -208,6 +316,18 @@ Files that parsed with 6.4 can now throw a `ParseException`: every case below us
 [6.2.1]: https://github.com/silarhi/cfonb-parser/compare/6.1.0...6.2.1
 [6.1.0]: https://github.com/silarhi/cfonb-parser/compare/6.0.0...6.1.0
 [6.0.0]: https://github.com/silarhi/cfonb-parser/compare/5.1.0...6.0.0
+[5.1.0]: https://github.com/silarhi/cfonb-parser/compare/5.0.0...5.1.0
 [5.0.0]: https://github.com/silarhi/cfonb-parser/compare/4.1.0...5.0.0
+[4.1.0]: https://github.com/silarhi/cfonb-parser/compare/4.0.0...4.1.0
 [4.0.0]: https://github.com/silarhi/cfonb-parser/compare/3.0.0...4.0.0
 [3.0.0]: https://github.com/silarhi/cfonb-parser/compare/2.2.0...3.0.0
+[2.2.0]: https://github.com/silarhi/cfonb-parser/compare/2.1.2...2.2.0
+[2.1.2]: https://github.com/silarhi/cfonb-parser/compare/2.1.1...2.1.2
+[2.1.1]: https://github.com/silarhi/cfonb-parser/compare/2.1.0...2.1.1
+[2.1.0]: https://github.com/silarhi/cfonb-parser/compare/2.0.1...2.1.0
+[2.0.1]: https://github.com/silarhi/cfonb-parser/compare/2.0.0...2.0.1
+[2.0.0]: https://github.com/silarhi/cfonb-parser/compare/1.1.0...2.0.0
+[1.1.0]: https://github.com/silarhi/cfonb-parser/compare/1.0.2...1.1.0
+[1.0.2]: https://github.com/silarhi/cfonb-parser/compare/1.0.1...1.0.2
+[1.0.1]: https://github.com/silarhi/cfonb-parser/compare/1.0.0...1.0.1
+[1.0.0]: https://github.com/silarhi/cfonb-parser/releases/tag/1.0.0
