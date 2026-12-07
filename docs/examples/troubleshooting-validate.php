@@ -1,28 +1,13 @@
 <?php
 
-use Silarhi\Cfonb\Cfonb120Reader;
+use Silarhi\Cfonb\CfonbFormat;
 
-function validateCfonbFormat(string $content): bool
+function isCfonb120(string $content): bool
 {
-    // Normalize line endings, but keep trailing spaces: they are part of the 120 characters
-    $lines = explode("\n", trim(str_replace(["\r\n", "\r"], "\n", $content), "\n"));
-
-    foreach ($lines as $line) {
-        if ('' === $line) {
-            continue;
-        }
-
-        if (Cfonb120Reader::LINE_LENGTH !== strlen($line)) {
-            return false;
-        }
-
-        if (!in_array(substr($line, 0, 2), ['01', '04', '05', '07'], true)) {
-            return false;
-        }
-    }
-
-    return true;
+    // Since 6.7, the format of the first record code, null when the content is empty or of neither format
+    return CfonbFormat::Cfonb120 === CfonbFormat::tryFromContent($content);
 }
 
-var_dump(validateCfonbFormat(file_get_contents('statements.txt')));
-var_dump(validateCfonbFormat(file_get_contents('transfers.txt')));
+var_dump(isCfonb120(file_get_contents('statements.txt')));
+var_dump(isCfonb120(file_get_contents('transfers.txt')));
+var_dump(isCfonb120(str_replace("\n", '', file_get_contents('statements.txt'))));

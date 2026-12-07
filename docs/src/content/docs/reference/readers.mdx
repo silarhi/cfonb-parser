@@ -58,11 +58,11 @@ use Silarhi\Cfonb\CfonbReader;
 
 $reader = new CfonbReader();
 
-foreach ($reader->parseCfonb120('My Content') as $statement) {
+foreach ($reader->parseCfonb120(file_get_contents('statements.txt')) as $statement) {
     assert($statement instanceof Statement);
 }
 
-foreach ($reader->parseCfonb240('My Content') as $transfer) {
+foreach ($reader->parseCfonb240(file_get_contents('transfers.txt')) as $transfer) {
     assert($transfer instanceof Transfer);
 }
 ```

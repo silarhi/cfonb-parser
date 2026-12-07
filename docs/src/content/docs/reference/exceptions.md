@@ -7,18 +7,19 @@ sidebar:
 
 All the exceptions are in the `Silarhi\Cfonb\Exceptions` namespace and extend `RuntimeException`.
 
-| Exception                         | Extends            | Thrown                                                                                                                               |
-| --------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `ParseException`                  | `RuntimeException` | By `parse()`, on a line the reader cannot parse, or records out of order: [messages](/guides/troubleshooting/#common-parsing-errors) |
-| `ValidationException`             | `ParseException`   | By `Statement::validate()` and `Transfer::validate()`, on a statement or a transfer that is not consistent (since 6.6)               |
-| `ValueOfKeyIsNotAStringException` | `ParseException`   | By `parse()`, on a blank required field                                                                                              |
-| `ValueOfKeyIsNotNumericException` | `ParseException`   | By `parse()`, on a blank numeric field                                                                                               |
-| `KeyDoesNotExistException`        | `ParseException`   | Never in practice: an internal error of a line parser                                                                                |
-| `BalanceUnavailableException`     | `RuntimeException` | By `Statement::getOldBalance()` and `getNewBalance()`, on a statement built by hand without them                                     |
-| `HeaderUnavailableException`      | `RuntimeException` | By `Transfer::getHeader()`, on a transfer built by hand without one                                                                  |
-| `TotalUnavailableException`       | `RuntimeException` | By `Transfer::getTotal()`, on a transfer built by hand without one                                                                   |
+| Exception                         | Extends            | Thrown                                                                                                                                                                                                           |
+| --------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ParseException`                  | `RuntimeException` | By the readers' `parse()`, `iterate()` and `iterateFile()`, on a line they cannot parse or records out of order, and by `CfonbFormat::fromContent()`: [messages](/guides/troubleshooting/#common-parsing-errors) |
+| `ValidationException`             | `ParseException`   | By `Statement::validate()` and `Transfer::validate()`, on a statement or a transfer that is not consistent (since 6.6)                                                                                           |
+| `ValueOfKeyIsNotAStringException` | `ParseException`   | By the readers, on a blank required field                                                                                                                                                                        |
+| `ValueOfKeyIsNotNumericException` | `ParseException`   | By the readers, on a blank numeric field                                                                                                                                                                         |
+| `KeyDoesNotExistException`        | `ParseException`   | Never in practice: an internal error of a line parser                                                                                                                                                            |
+| `BalanceUnavailableException`     | `RuntimeException` | By `Statement::getOldBalance()` and `getNewBalance()`, on a statement built by hand without them                                                                                                                 |
+| `HeaderUnavailableException`      | `RuntimeException` | By `Transfer::getHeader()`, on a transfer built by hand without one                                                                                                                                              |
+| `TotalUnavailableException`       | `RuntimeException` | By `Transfer::getTotal()`, on a transfer built by hand without one                                                                                                                                               |
 
-Catch `ParseException` around `parse()`: it covers its subclasses.
+Catch `ParseException` around `parse()`, or around the loop over `iterate()` and `iterateFile()`: it covers its
+subclasses.
 
 ```php
 use Silarhi\Cfonb\Cfonb120Reader;
