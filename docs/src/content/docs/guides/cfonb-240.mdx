@@ -33,12 +33,13 @@ record code.
 [`Transfer`](/reference/cfonb-240-objects/#transfer):
 
 ```php
+// import-transfers.php
 use Silarhi\Cfonb\Banking\Transfer;
 use Silarhi\Cfonb\Cfonb240Reader;
 
 $reader = new Cfonb240Reader();
 
-foreach ($reader->parse(file_get_contents('/path/to/cfonb240-file.txt')) as $transfer) {
+foreach ($reader->parse(file_get_contents('transfers.txt')) as $transfer) {
     assert($transfer instanceof Transfer);
 }
 ```
@@ -52,25 +53,31 @@ With this file:
 The same, with more fields:
 
 ```php
+// import-transfers.php
+use Silarhi\Cfonb\Cfonb240Reader;
+
+$reader = new Cfonb240Reader();
+$content = file_get_contents('transfers.txt');
+
 foreach ($reader->parse($content) as $transfer) {
     // Transfer header
     $header = $transfer->getHeader();
-    echo "Transfer Date: " . $header->getPrevTransactionFileDate()->format('Y-m-d') . "\n";
-    echo "Bank Code: " . $header->getRecipientBankCode1() . "\n";
-    echo "Account: " . $header->getRecipientAccountNumber1() . "\n";
+    echo 'Transfer date: ' . $header->getPrevTransactionFileDate()->format('Y-m-d') . "\n";
+    echo 'Bank code: ' . $header->getRecipientBankCode1() . "\n";
+    echo 'Account: ' . $header->getRecipientAccountNumber1() . "\n";
 
     // Transactions of the transfer
     foreach ($transfer->getTransactions() as $transaction) {
-        echo "Transaction Date: " . $transaction->getSettlementDate()->format('Y-m-d') . "\n";
-        echo "Amount: " . $transaction->getAmount(true) . "\n";
-        echo "Recipient: " . $transaction->getRecipientName1() . "\n";
-        echo "Reference: " . $transaction->getPresenterReference() . "\n";
+        echo 'Transaction date: ' . $transaction->getSettlementDate()->format('Y-m-d') . "\n";
+        echo 'Amount: ' . $transaction->getAmount(true) . "\n";
+        echo 'Recipient: ' . $transaction->getRecipientName1() . "\n";
+        echo 'Reference: ' . $transaction->getPresenterReference() . "\n";
     }
 
     // Transfer total
     $total = $transfer->getTotal();
-    echo "Total Amount: " . $total->getAmount(true) . "\n";
-    echo "Sequence Number: " . $total->getSequenceNumber() . "\n";
+    echo 'Total amount: ' . $total->getAmount(true) . "\n";
+    echo 'Sequence number: ' . $total->getSequenceNumber() . "\n";
 }
 ```
 
@@ -95,7 +102,7 @@ Unable to start a transfer with the "31" header record of sequence number 1: the
 Unable to close the transfer of the "31" header record of sequence number 1: missing "39" total record at the end of the file
 ```
 
-:::note[Since 6.5]
+:::note[Changed in 6.5]
 6.4 did not check this order: such records were attached to the wrong transfer, or dropped, instead of throwing. The
 date checks below are new in 6.5 too.
 :::
@@ -125,21 +132,22 @@ malformed lines and records out of order always throw a `ParseException`.
 ## Error handling
 
 ```php
+// import-transfers.php
 use Silarhi\Cfonb\Cfonb240Reader;
 use Silarhi\Cfonb\Exceptions\ParseException;
 
 $reader = new Cfonb240Reader();
 
 try {
-    $content = file_get_contents('/path/to/cfonb240-file.txt');
+    $content = file_get_contents('transfers.txt');
 
     foreach ($reader->parse($content) as $transfer) {
-        echo "Processing transfer from: " . $transfer->getHeader()->getRecipientBankCode1() . "\n";
+        echo 'Processing transfer from: ' . $transfer->getHeader()->getRecipientBankCode1() . "\n";
 
-        // Process transactions...
+        // ...
     }
 } catch (ParseException $e) {
-    echo "Failed to parse CFONB file: " . $e->getMessage() . "\n";
+    echo 'Failed to parse CFONB file: ' . $e->getMessage() . "\n";
 }
 ```
 

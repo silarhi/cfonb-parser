@@ -5,6 +5,7 @@ sidebar:
     order: 3
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../components/Example.astro'
 
 The recipes parse the [sample statement file](/getting-started/quick-start/): three statements of two accounts.
@@ -24,7 +25,9 @@ result must be exact.
 
 ## Converting to an array or JSON
 
-For an API response, or to store the statements: since 6.7, every object has a `toArray()` and is `JsonSerializable`.
+<Since version="6.7" />
+
+For an API response, or to store the statements: every object has a `toArray()` and is `JsonSerializable`.
 
 <Example name="recipe-array" />
 
@@ -38,7 +41,9 @@ A file can hold the statements of several accounts. Group them with the account 
 
 ## Labeling operation codes
 
-`getOperationCode()` (since 6.7) gives the label of an operation code, its direction and its SWIFT equivalent:
+<Since version="6.7" />
+
+`getOperationCode()` gives the label of an operation code, its direction and its SWIFT equivalent:
 
 <Example name="operation-codes" />
 
@@ -46,7 +51,9 @@ The whole list: [operation codes](/reference/operation-codes/).
 
 ## Reading a large file
 
-`iterateFile()` (since 6.7) reads the file line by line and yields one statement at a time:
+<Since version="6.7" />
+
+`iterateFile()` reads the file line by line and yields one statement at a time:
 
 <Example name="cfonb120-iterate" />
 

@@ -5,6 +5,7 @@ sidebar:
     order: 4
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../components/Example.astro'
 
 ## Common parsing errors
@@ -15,8 +16,8 @@ The readers throw a `ParseException` on the first line they cannot parse. The me
 6.5 rejects files that 6.4 accepted: records out of order and zero-filled or out-of-range dates
 throw since 6.5, in strict and non-strict mode alike, where 6.4 returned wrong data silently. The messages about the
 order of the records (`missing "01" old balance`, `has no "07" new balance`, `missing "31" header`, `has no "39" total`)
-and about dates are new in 6.5. Parse a sample of the files you receive before upgrading: see the
-[changelog](https://github.com/silarhi/cfonb-parser/blob/6.x/CHANGELOG.md).
+and about dates are new in 6.5. Parse a sample of the files you receive before upgrading: see
+[upgrading to 6.5](/upgrading/from-5x/#65-stricter-parsing).
 :::
 
 | Message                                                                                                                                                       | Cause                                                                                                                                                                          |
@@ -43,17 +44,19 @@ and about dates are new in 6.5. Parse a sample of the files you receive before u
 
 <Example name="troubleshooting-error" />
 
-:::note[Since 6.6]
+:::note[Changed in 6.6]
 The messages no longer hold the line that failed: it holds account numbers and labels, which do not belong in logs or
 error pages. They give the line number, the record code and length, or the field and its position instead. The line
 itself is still available with `$e->getRawContent()`, to debug a file: do not log it or show it as is.
 :::
 
 ```php
+// import-statements.php
 use Silarhi\Cfonb\Cfonb120Reader;
 use Silarhi\Cfonb\Exceptions\ParseException;
 
 $reader = new Cfonb120Reader();
+$content = file_get_contents('statements.txt');
 
 try {
     $statements = $reader->parse($content);
@@ -66,7 +69,7 @@ try {
     // - Records out of order (e.g. a missing "07" new balance)
     // - Invalid amount format
 
-    echo "Parse error: " . $e->getMessage() . "\n";
+    echo 'Parse error: ' . $e->getMessage() . "\n";
 
     // The raw line that failed, kept out of the message: it holds account numbers
     $line = $e->getRawContent();
@@ -82,9 +85,11 @@ Non-strict mode only tolerates blank operation references: see
 
 ## Checking the consistency of a file
 
+<Since version="6.6" />
+
 The readers check each line and the order of the records, not the consistency of the file: an operation of another
 account is added to the statement, and the closing balance is not compared with the opening balance and the operations.
-`validate()` (since 6.6) checks it, on the statements or transfers you need to trust:
+`validate()` checks it, on the statements or transfers you need to trust:
 
 - `Statement::validate()`: the `07` new balance, the `04` operations and their `05` details belong to the account of the
   `01` old balance (same desk code, account number and currency; the bank code is only compared between the two
@@ -101,8 +106,10 @@ The amounts are added as integers in minor units, never as floats. The first che
 
 ## Validating file format before parsing
 
+<Since version="6.7" />
+
 To reject a file before parsing it, e.g. to tell an uploader it is not a CFONB 120 statement, check its format with
-[`CfonbFormat::tryFromContent()`](/reference/readers/#cfonbformat) (since 6.7). It reads the record code of the first
+[`CfonbFormat::tryFromContent()`](/reference/readers/#cfonbformat). It reads the record code of the first
 line, so a file with no line breaks is detected too, and returns `null` when the content is empty or of neither format:
 
 <Example name="troubleshooting-validate" />

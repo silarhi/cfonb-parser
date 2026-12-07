@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import Flow from '@silarhi/docs-kit/components/Flow.astro'
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../components/Example.astro'
 import SampleFile from '../../../components/SampleFile.astro'
 
@@ -35,14 +36,15 @@ characters per line, its first two characters being the record code.
 [`Statement`](/reference/cfonb-120-objects/#statement):
 
 ```php
+// import-statements.php
 use Silarhi\Cfonb\Cfonb120Reader;
 
 $reader = new Cfonb120Reader();
-$content = file_get_contents('/path/to/cfonb120-file.txt');
+$content = file_get_contents('statements.txt');
 
 foreach ($reader->parse($content) as $statement) {
-    // Process each statement
-    echo "Statement date: " . $statement->getNewBalance()->getDate()->format('Y-m-d') . "\n";
+    // ...
+    echo 'Statement date: ' . $statement->getNewBalance()->getDate()->format('Y-m-d') . "\n";
 }
 ```
 
@@ -65,7 +67,7 @@ Any other order throws a `ParseException`, in strict and non-strict mode alike: 
 line with no open statement, a `01` line while a statement is still open, a statement still open at the end of the file
 (a truncated file).
 
-:::note[Since 6.5]
+:::note[Changed in 6.5]
 6.4 did not check this order: it paired the balance lines by their position in the file, so records out of order
 produced wrong statements silently instead of throwing.
 :::
@@ -96,24 +98,30 @@ operations. See [checking the consistency of a file](/guides/troubleshooting/#ch
 All the fields, with their positions in the line: [CFONB 120 objects](/reference/cfonb-120-objects/).
 
 ```php
+// import-statements.php
+use Silarhi\Cfonb\Cfonb120Reader;
+
+$reader = new Cfonb120Reader();
+$content = file_get_contents('statements.txt');
+
 foreach ($reader->parse($content) as $statement) {
     foreach ($statement->getOperations() as $operation) {
-        echo "Date: " . $operation->getDate()->format('Y-m-d') . "\n";
-        echo "Value Date: " . $operation->getValueDate()->format('Y-m-d') . "\n";
-        echo "Amount: " . $operation->getAmount() . "\n";
-        echo "Label: " . $operation->getLabel() . "\n";
-        echo "Reference: " . $operation->getReference() . "\n";
-        echo "Bank Code: " . $operation->getBankCode() . "\n";
-        echo "Account: " . $operation->getAccountNumber() . "\n";
+        echo 'Date: ' . $operation->getDate()->format('Y-m-d') . "\n";
+        echo 'Value date: ' . $operation->getValueDate()->format('Y-m-d') . "\n";
+        echo 'Amount: ' . $operation->getAmount(true) . "\n";
+        echo 'Label: ' . $operation->getLabel() . "\n";
+        echo 'Reference: ' . $operation->getReference() . "\n";
+        echo 'Bank code: ' . $operation->getBankCode() . "\n";
+        echo 'Account: ' . $operation->getAccountNumber() . "\n";
 
         // Optional fields are null when blank
         if (null !== $operation->getInternalCode()) {
-            echo "Internal Code: " . $operation->getInternalCode() . "\n";
+            echo 'Internal code: ' . $operation->getInternalCode() . "\n";
         }
 
-        // Operation details (additional information)
+        // The detail lines (05) of the operation
         foreach ($operation->getDetails() as $detail) {
-            echo "Additional Info: " . $detail->getAdditionalInformation() . "\n";
+            echo 'Additional information: ' . $detail->getAdditionalInformation() . "\n";
         }
     }
 }
@@ -121,9 +129,11 @@ foreach ($reader->parse($content) as $statement) {
 
 ## SEPA information
 
+<Since version="6.7" />
+
 The `05` lines of a SEPA transfer or direct debit hold the payer, the beneficiary, the remittance information and the
 references of the payment, each under its own qualifier (`NPY` for the name of the payer, `RCN` for the end-to-end
-reference...). Since 6.7, `getSepaInformation()` decodes them, including the qualifiers that hold two fields:
+reference...). `getSepaInformation()` decodes them, including the qualifiers that hold two fields:
 
 <Example name="cfonb120-sepa" />
 
@@ -133,7 +143,9 @@ The remittance information is cut in two lines of 70 characters, `LCC` and `LC2`
 
 ## Accounts and IBAN
 
-A CFONB 120 file gives the bank code, the desk code and the account number of each account, not its IBAN. Since 6.7,
+<Since version="6.7" />
+
+A CFONB 120 file gives the bank code, the desk code and the account number of each account, not its IBAN.
 `getAccount()` on a statement, a balance or an operation computes its RIB key and its IBAN:
 
 <Example name="cfonb120-account" />
@@ -171,7 +183,7 @@ Every CFONB 120 date is mandatory, the value date of an operation included. Some
 as zeros: `000000` fails with `Unable to parse date "000000": the date is zero-filled (empty), but this field is
 mandatory`, in strict and non-strict mode alike.
 
-:::note[Since 6.5]
+:::note[Changed in 6.5]
 6.4 read a zero-filled date as 30 November 1999, and a date that does not exist as a date of the next month, instead of
 throwing.
 :::
@@ -183,16 +195,18 @@ operation reference on a `04` line becomes an empty string instead of an error. 
 [order of the records](#how-statements-are-built) and zero-filled [dates](#dates) included.
 
 ```php
+// import-statements.php
 use Silarhi\Cfonb\Cfonb120Reader;
 use Silarhi\Cfonb\Exceptions\ParseException;
 
 $reader = new Cfonb120Reader();
+$content = file_get_contents('statements.txt');
 
 // Strict mode (default) - throws an exception on parsing errors
 try {
     $statements = $reader->parse($content); // strict=true by default
 } catch (ParseException $e) {
-    echo "Parsing error: " . $e->getMessage() . "\n";
+    echo 'Parsing error: ' . $e->getMessage() . "\n";
 }
 
 // Non-strict mode - blank operation references are returned as ''
