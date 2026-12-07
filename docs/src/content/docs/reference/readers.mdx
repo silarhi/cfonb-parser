@@ -5,6 +5,7 @@ sidebar:
     order: 1
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../components/Example.astro'
 
 The three readers are `final readonly` classes of the `Silarhi\Cfonb` namespace, without state: one instance can parse
@@ -13,17 +14,18 @@ any number of files.
 ## Cfonb120Reader
 
 ```php
+// import-statements.php
 use Silarhi\Cfonb\Cfonb120Reader;
 
 $reader = new Cfonb120Reader();
-$statements = $reader->parse($content);
+$statements = $reader->parse(file_get_contents('statements.txt'));
 ```
 
 | Member                                                      | Description                                                                                                   |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `parse(string $content, bool $strict = true): array`        | Parses the contents of a CFONB 120 file into a list of [`Statement`](/reference/cfonb-120-objects/#statement) |
-| `iterate(string $content, bool $strict = true): Generator`  | Since 6.7: the statements one by one, each as soon as its `07` new balance is read                            |
-| `iterateFile(string $path, bool $strict = true): Generator` | Since 6.7: the statements one by one, read line by line from the file                                         |
+| `iterate(string $content, bool $strict = true): Generator`  | <Since version="6.7" /> The statements one by one, each as soon as its `07` new balance is read               |
+| `iterateFile(string $path, bool $strict = true): Generator` | <Since version="6.7" /> The statements one by one, read line by line from the file                            |
 | `LINE_LENGTH`                                               | `120`, the length of a line                                                                                   |
 
 `$strict = false` turns blank operation references into empty strings instead of errors:
@@ -32,17 +34,18 @@ $statements = $reader->parse($content);
 ## Cfonb240Reader
 
 ```php
+// import-transfers.php
 use Silarhi\Cfonb\Cfonb240Reader;
 
 $reader = new Cfonb240Reader();
-$transfers = $reader->parse($content);
+$transfers = $reader->parse(file_get_contents('transfers.txt'));
 ```
 
 | Member                                                      | Description                                                                                                 |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `parse(string $content, bool $strict = true): array`        | Parses the contents of a CFONB 240 file into a list of [`Transfer`](/reference/cfonb-240-objects/#transfer) |
-| `iterate(string $content, bool $strict = true): Generator`  | Since 6.7: the transfers one by one, each as soon as its `39` total is read                                 |
-| `iterateFile(string $path, bool $strict = true): Generator` | Since 6.7: the transfers one by one, read line by line from the file                                        |
+| `iterate(string $content, bool $strict = true): Generator`  | <Since version="6.7" /> The transfers one by one, each as soon as its `39` total is read                    |
+| `iterateFile(string $path, bool $strict = true): Generator` | <Since version="6.7" /> The transfers one by one, read line by line from the file                           |
 | `LINE_LENGTH`                                               | `240`, the length of a line                                                                                 |
 
 `$strict` has no effect on CFONB 240 files.
@@ -52,6 +55,7 @@ $transfers = $reader->parse($content);
 Both formats behind one object, e.g. a single service to inject:
 
 ```php
+// import-bank-files.php
 use Silarhi\Cfonb\Banking\Statement;
 use Silarhi\Cfonb\Banking\Transfer;
 use Silarhi\Cfonb\CfonbReader;
@@ -67,19 +71,21 @@ foreach ($reader->parseCfonb240(file_get_contents('transfers.txt')) as $transfer
 }
 ```
 
-| Member                                                                                        | Description                                         |
-| --------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| `__construct(Cfonb120Reader $cfonb120Reader = new …, Cfonb240Reader $cfonb240Reader = new …)` | The readers to delegate to                          |
-| `parse(string $content, bool $strict = true): array`                                          | Since 6.7: either reader, by the format of the file |
-| `parseCfonb120(string $content, bool $strict = true): array`                                  | `Cfonb120Reader::parse()`                           |
-| `parseCfonb240(string $content, bool $strict = true): array`                                  | `Cfonb240Reader::parse()`                           |
+| Member                                                                                        | Description                                                      |
+| --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `__construct(Cfonb120Reader $cfonb120Reader = new …, Cfonb240Reader $cfonb240Reader = new …)` | The readers to delegate to                                       |
+| `parse(string $content, bool $strict = true): array`                                          | <Since version="6.7" /> Either reader, by the format of the file |
+| `parseCfonb120(string $content, bool $strict = true): array`                                  | `Cfonb120Reader::parse()`                                        |
+| `parseCfonb240(string $content, bool $strict = true): array`                                  | `Cfonb240Reader::parse()`                                        |
 
 `parse()` detects the format with `CfonbFormat::fromContent()`: the statements of a CFONB 120 file, the transfers of a
 CFONB 240 file, an empty list for an empty file, and a `ParseException` for a first record code of neither format.
 
 ## CfonbFormat
 
-Since 6.7, the `Silarhi\Cfonb\CfonbFormat` enum tells the two formats apart, by the record code of the first line that
+<Since version="6.7" />
+
+The `Silarhi\Cfonb\CfonbFormat` enum tells the two formats apart, by the record code of the first line that
 is not empty: `01`, `04`, `05` and `07` are CFONB 120 records, `31`, `34` and `39` CFONB 240 records.
 
 | Member                                          | Description                                                      |
@@ -90,6 +96,8 @@ is not empty: `01`, `04`, `05` and `07` are CFONB 120 records, `31`, `34` and `3
 | `lineLength(): int`                             | `120` or `240`                                                   |
 
 ## Large files
+
+<Since version="6.7" />
 
 `parse()` returns every statement or transfer of the file at once, and needs its content as a string. `iterateFile()`
 reads the file line by line instead and yields one statement or transfer at a time, so the memory used does not grow
@@ -111,8 +119,12 @@ is read in full, as `parse()` does.
 - The characters are kept as they are: no encoding conversion, only the whitespace around each field is trimmed.
 - An empty string gives an empty list.
 
-The readers accept an optional `FileParser` in their constructor: it is internal (`Silarhi\Cfonb\Parser`), and not
-meant to be replaced.
+## Extending the readers
+
+The library has no extension point. The readers and the objects they return are `final` (since 6.3): wrap a reader in
+a class of yours to add a behavior, instead of extending it. The readers accept an optional `FileParser` in their
+constructor, and `FileParser` takes the line parsers, implementations of `Silarhi\Cfonb\Contracts\ParserInterface`:
+all three are internal, marked `@internal`, and can change in any release.
 
 ## Errors
 

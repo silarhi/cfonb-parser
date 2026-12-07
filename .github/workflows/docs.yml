@@ -2,10 +2,10 @@ name: 'Documentation'
 
 on:
     pull_request:
-        paths: ['docs/**', '.github/workflows/docs.yml']
+        paths: ['docs/**', 'CHANGELOG.md', '.github/workflows/docs.yml']
     push:
         branches: ['6.x']
-        paths: ['docs/**', '.github/workflows/docs.yml']
+        paths: ['docs/**', 'CHANGELOG.md', '.github/workflows/docs.yml']
     workflow_dispatch:
 
 permissions:
