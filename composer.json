@@ -32,7 +32,7 @@
     "require-dev": {
         "dg/bypass-finals": "^1.11.1",
         "ergebnis/composer-normalize": "^2.59.0",
-        "friendsofphp/php-cs-fixer": "^3.95.32",
+        "friendsofphp/php-cs-fixer": "^3.95.33",
         "phpstan/extension-installer": "^1.4.3",
         "phpstan/phpstan": "^2.3.7",
         "phpstan/phpstan-strict-rules": "^2.1.3",
