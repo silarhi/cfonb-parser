@@ -1,13 +1,20 @@
-# 6.7.1
+# Changelog
 
-## Fixed
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [6.7.1] - 2026-11-27
+
+### Fixed
 
 - `ext-ctype` is required: `SepaInformation` reads its amounts and rates with `ctype_digit()`, and nothing installed
   the extension or its polyfill
 
-# 6.7
+## [6.7.0] - 2026-11-26
 
-## Added
+### Added
 
 - SEPA information, decoded from the `05` detail records by their qualifier (CFONB, _Evolutions du relevé de compte 120
   caractères_, version 2.0): `Operation::getSepaInformation()` returns a `SepaInformation` with the payer, the
@@ -41,17 +48,17 @@ $operations)`, `new Transfer($header, $transactions, $total)`, and the details a
 - `Transaction::getCurrencyIndex()`, `Transaction::getAmount()`, `Total::getAmount()` and
   `OperationDetail::getAdditionalInformation()`, the names of the getters they replace (see Deprecated)
 
-## Changed
+### Changed
 
 - `parse()` returns a list (`list<Statement>`, `list<Transfer>`) for static analysis, and `getOperations()`,
   `getDetails()` and `getTransactions()` too: the values are the same
 
-## Fixed
+### Fixed
 
 - The label of the operation code `A5` is "Prélèvements SEPA – reversements émis (par le créancier ou sa banque)": it
   was the label of `A6`, the business-to-business (_interentreprises_) one
 
-## Deprecated
+### Deprecated
 
 7.0 removes them:
 
@@ -63,9 +70,9 @@ $operations)`, `new Transfer($header, $transactions, $total)`, and the details a
   `addOperation()`, `Transfer::setHeader()`, `addTransaction()` and `setTotal()`, `Operation::addDetails()`. Pass the
   values to the constructors, or use `Operation::withDetails()`
 
-# 6.6
+## [6.6.0] - 2026-10-29
 
-## Added
+### Added
 
 - `Statement::validate()` and `Transfer::validate()` check the consistency of a statement or a transfer, which the
   readers do not: they throw a `ValidationException` (a `ParseException`) whose `getCheck()` tells which
@@ -86,7 +93,7 @@ $operations)`, `new Transfer($header, $transactions, $total)`, and the details a
 - `ParseException::getRawContent()`: the line (or, for an amount, the field) that failed to parse, now kept out of the
   message
 
-## Changed
+### Changed
 
 - The messages of a `ParseException` no longer hold the line that failed, which holds account numbers and labels and
   ended up in logs and error pages. Code matching the full message must be updated; the beginning of the messages is
@@ -95,14 +102,14 @@ $operations)`, `new Transfer($header, $transactions, $total)`, and the details a
     - `Regex does not match the line "…"` is now `Regex does not match the line: the field "amount" at position 91 is invalid`
     - `Unable to parse amount "…"` is now `Unable to parse amount: its last character "…" is not a sign character`
 
-## Deprecated
+### Deprecated
 
 - The float returned by `getAmount()`, `getTransactionAmount()` and `getTotalAmount()` without an argument: 7.0 returns
   the exact decimal string only. Pass `true` to get it now
 
-# 6.5
+## [6.5.0] - 2026-10-13
 
-## Upgrade note
+### Upgrade note
 
 **6.5 rejects files that 6.4 accepted.** The record order of CFONB 120 and 240 files and the dates are now checked, in
 strict and non-strict mode alike: a file whose records are out of order, or that holds a zero-filled or out-of-range
@@ -110,7 +117,7 @@ mandatory date, now throws a `ParseException` where 6.4 returned wrong data sile
 the 6.4 behaviour. Before upgrading, parse a sample of the files you receive with 6.5 and catch `ParseException`: the
 [troubleshooting guide](https://cfonb-parser.silarhi.dev/guides/troubleshooting/) lists the new messages.
 
-## Changed
+### Changed
 
 Files that parsed with 6.4 can now throw a `ParseException`: every case below used to return wrong data silently.
 
@@ -120,58 +127,87 @@ Files that parsed with 6.4 can now throw a `ParseException`: every case below us
 - CFONB 240: a `34` or `39` record after a `39` total and before the next `31` header now throws a `ParseException` instead of being attached to the closed transfer
 - CFONB 240: a `31` header while a transfer is still open, or a transfer still open at the end of the file, now throws a `ParseException` instead of the transfer being dropped
 
-## Fixed
+### Fixed
 
 - CFONB 120: an amount with 0 decimals (position 20) is now parsed as an integer instead of a garbage value
 - CFONB 240: a `34` or `39` record before any `31` header now reports the missing header
 - CFONB 240: a zero-filled initial transaction settlement date (`000000`) is now `null`, like a blank one, instead of 30 November 1999
 
-## Added
+### Added
 
 - Support `\r` (classic Mac OS) line endings
 
-# 6.4
+## [6.4.2] - 2026-10-12
 
-## Changed
+### Changed
 
 - 6.4.2: CFONB 120 and 240 parsing is about 20% faster, with 12–17% less peak memory, and gives the same results
 
+## [6.4.1] - 2026-10-01
+
 6.4.0 and 6.4.1 hold no change to the library itself: same code as 6.3, development tooling only.
 
-# 6.3
+## [6.4.0] - 2026-01-29
 
-## Changed
+6.4.0 and 6.4.1 hold no change to the library itself: same code as 6.3, development tooling only.
+
+## [6.3.0] - 2026-01-29
+
+### Changed
 
 - [BC] Every class is now `final`: the `Banking` objects (`Statement`, `Balance`, `Operation`, `OperationDetail`,
   `Transfer`, `Header`, `Transaction`, `Total`), `CfonbCodes` and the readers, which are also `readonly`
   (`final readonly class Cfonb120Reader`, `Cfonb240Reader` and `CfonbReader`). Wrap them instead of extending them
 
-# 6.2
+## [6.2.1] - 2025-12-26
 
-## Fixed
+### Fixed
 
 - 6.2.1: CFONB 120: `Operation::getBankOperationReference()` accepts any character, not only letters, digits and
   spaces: a reference holding e.g. `-` or `/` no longer makes the `04` line fail to parse
 
-# 6.1
+## [6.1.0] - 2025-03-17
 
-## Added
+### Added
 
 - CFONB 120: `Operation::getBankOperationReference()`, the bank operation reference (positions 105 to 120 of the `04`
   line) that identifies an operation, `null` when blank
 
-# 6.0
+## [6.0.0] - 2025-01-06
 
-Drop support for php 8.1
+### Removed
 
-# 5.0
+- Drop support for php 8.1
 
-Add a strict mode parameter
+## [5.0.0] - 2023-12-02
 
-# 4.0
+### Added
 
-Bump minimal php version to 8.1
+- Add a strict mode parameter
 
-# 3.0
+## [4.0.0] - 2023-04-03
 
-Bump minimal php version to 8.0
+### Changed
+
+- Bump minimal php version to 8.1
+
+## [3.0.0] - 2022-10-17
+
+### Changed
+
+- Bump minimal php version to 8.0
+
+[6.7.1]: https://github.com/silarhi/cfonb-parser/compare/6.7.0...6.7.1
+[6.7.0]: https://github.com/silarhi/cfonb-parser/compare/6.6.0...6.7.0
+[6.6.0]: https://github.com/silarhi/cfonb-parser/compare/6.5.0...6.6.0
+[6.5.0]: https://github.com/silarhi/cfonb-parser/compare/6.4.2...6.5.0
+[6.4.2]: https://github.com/silarhi/cfonb-parser/compare/6.4.1...6.4.2
+[6.4.1]: https://github.com/silarhi/cfonb-parser/compare/6.4.0...6.4.1
+[6.4.0]: https://github.com/silarhi/cfonb-parser/compare/6.3.0...6.4.0
+[6.3.0]: https://github.com/silarhi/cfonb-parser/compare/6.2.1...6.3.0
+[6.2.1]: https://github.com/silarhi/cfonb-parser/compare/6.1.0...6.2.1
+[6.1.0]: https://github.com/silarhi/cfonb-parser/compare/6.0.0...6.1.0
+[6.0.0]: https://github.com/silarhi/cfonb-parser/compare/5.1.0...6.0.0
+[5.0.0]: https://github.com/silarhi/cfonb-parser/compare/4.1.0...5.0.0
+[4.0.0]: https://github.com/silarhi/cfonb-parser/compare/3.0.0...4.0.0
+[3.0.0]: https://github.com/silarhi/cfonb-parser/compare/2.2.0...3.0.0
