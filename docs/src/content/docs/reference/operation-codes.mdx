@@ -5,18 +5,21 @@ sidebar:
     order: 4
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../components/Example.astro'
 import OperationCodes from '../../../components/OperationCodes.astro'
 
-`Operation::getCode()` returns the CFONB operation code of a CFONB 120 operation (positions 33–34) as a string. Since
-6.7, `Operation::getOperationCode()` returns it as a case of the `Silarhi\Cfonb\OperationCode` enum, which describes it:
+<Since version="6.7" />
 
-| Method                   | Returns                                                                                               |
-| ------------------------ | ----------------------------------------------------------------------------------------------------- |
-| `label(): string`        | The French label of the CFONB                                                                         |
-| `direction(): Direction` | `Debit`, `Credit`, `DebitOrCredit` or `CreditOrDebit`; `canDebit()` and `canCredit()` tell them apart |
-| `swiftCode(): string`    | The SWIFT MT940 transaction type                                                                      |
-| `swiftLabel(): string`   | Its English label                                                                                     |
+`Operation::getCode()` returns the CFONB operation code of a CFONB 120 operation (positions 33–34) as a string.
+`Operation::getOperationCode()` returns it as a case of the `Silarhi\Cfonb\OperationCode` enum, which describes it:
+
+| Method                   | Returns                                                    |
+| ------------------------ | ---------------------------------------------------------- |
+| `label(): string`        | The French label of the CFONB                              |
+| `direction(): Direction` | The [direction](#direction) of the operations of this code |
+| `swiftCode(): string`    | The SWIFT MT940 transaction type                           |
+| `swiftLabel(): string`   | Its English label                                          |
 
 <Example name="operation-codes" />
 
@@ -24,7 +27,23 @@ A bank can send a code missing from the list: `getOperationCode()` is then `null
 Compare an operation with a case, `$operation->getOperationCode() === OperationCode::SepaDirectDebitsDomiciled`, rather
 than with its code.
 
-The static array `CfonbCodes::$codes` holds the same data: it is deprecated since 6.7, and removed in 7.0.
+:::caution[Deprecated in 6.7]
+The static array `CfonbCodes::$codes` holds the same data: it is removed in 7.0. Replace
+`CfonbCodes::$codes[$code]['label']` with `OperationCode::tryFrom($code)?->label()`, and `'way'` with `direction()`.
+:::
+
+## Direction
+
+<Since version="6.7" />
+
+The `Silarhi\Cfonb\Direction` enum, returned by `OperationCode::direction()`:
+
+| Case            | Value | Meaning                            | `canDebit()` | `canCredit()` |
+| --------------- | ----- | ---------------------------------- | ------------ | ------------- |
+| `Debit`         | `D`   | A debit                            | `true`       | `false`       |
+| `Credit`        | `C`   | A credit                           | `false`      | `true`        |
+| `DebitOrCredit` | `D/C` | Mostly a debit, sometimes a credit | `true`       | `true`        |
+| `CreditOrDebit` | `C/D` | Mostly a credit, sometimes a debit | `true`       | `true`        |
 
 ## All codes
 

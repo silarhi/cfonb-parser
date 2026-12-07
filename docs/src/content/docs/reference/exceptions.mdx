@@ -5,12 +5,14 @@ sidebar:
     order: 5
 ---
 
-All the exceptions are in the `Silarhi\Cfonb\Exceptions` namespace and extend `RuntimeException`.
+import Since from '@silarhi/docs-kit/components/Since.astro'
+
+The exceptions of the library are in the `Silarhi\Cfonb\Exceptions` namespace and extend `RuntimeException`.
 
 | Exception                         | Extends            | Thrown                                                                                                                                                                                                           |
 | --------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ParseException`                  | `RuntimeException` | By the readers' `parse()`, `iterate()` and `iterateFile()`, on a line they cannot parse or records out of order, and by `CfonbFormat::fromContent()`: [messages](/guides/troubleshooting/#common-parsing-errors) |
-| `ValidationException`             | `ParseException`   | By `Statement::validate()` and `Transfer::validate()`, on a statement or a transfer that is not consistent (since 6.6)                                                                                           |
+| `ValidationException`             | `ParseException`   | <Since version="6.6" /> By `Statement::validate()` and `Transfer::validate()`, on a statement or a transfer that is not consistent                                                                               |
 | `ValueOfKeyIsNotAStringException` | `ParseException`   | By the readers, on a blank required field                                                                                                                                                                        |
 | `ValueOfKeyIsNotNumericException` | `ParseException`   | By the readers, on a blank numeric field                                                                                                                                                                         |
 | `KeyDoesNotExistException`        | `ParseException`   | Never in practice: an internal error of a line parser                                                                                                                                                            |
@@ -18,12 +20,25 @@ All the exceptions are in the `Silarhi\Cfonb\Exceptions` namespace and extend `R
 | `HeaderUnavailableException`      | `RuntimeException` | By `Transfer::getHeader()`, on a transfer built by hand without one                                                                                                                                              |
 | `TotalUnavailableException`       | `RuntimeException` | By `Transfer::getTotal()`, on a transfer built by hand without one                                                                                                                                               |
 
+The library also throws two exceptions of PHP:
+
+| Exception                  | Thrown                                                                                                                                                                                                                                                                                                                            |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RuntimeException`         | <Since version="6.7" /> By `iterateFile()` of the readers, at the call, when the file does not exist or cannot be read                                                                                                                                                                                                            |
+| `InvalidArgumentException` | By the constructors of `Balance`, `Operation`, `Transaction` and `Total`, on an amount string that is not a decimal or a float that is not finite; by the constructors of `Account` and `OriginalAmount`, on a malformed field; by `Account::getIban()` and `getFormattedIban()`, on a country code that is not 2 capital letters |
+
+The readers accept the lowercase letters of an account number, which `Account` rejects: `getAccount()` on a statement, a
+balance or an operation of such a file throws an `InvalidArgumentException`.
+
 Catch `ParseException` around `parse()`, or around the loop over `iterate()` and `iterateFile()`: it covers its
 subclasses.
 
 ```php
+// import-statements.php
 use Silarhi\Cfonb\Cfonb120Reader;
 use Silarhi\Cfonb\Exceptions\ParseException;
+
+$content = file_get_contents('statements.txt');
 
 try {
     $statements = (new Cfonb120Reader())->parse($content);
@@ -37,11 +52,15 @@ The statements and transfers returned by the readers always have their balances,
 
 ## The line that failed
 
-Since 6.6, the messages do not hold the line that failed to parse: it holds account numbers and labels. A
+<Since version="6.6" />
+
+The messages do not hold the line that failed to parse: it holds account numbers and labels. A
 `ParseException` about a line keeps it, for debugging, in `getRawContent(): ?string`; `null` when the error is not about
 a single line, e.g. records out of order. Do not log it or show it as is.
 
 ## ValidationCheck
+
+<Since version="6.6" />
 
 `ValidationException::getCheck()` returns the check that failed, a `Silarhi\Cfonb\Exceptions\ValidationCheck` enum
 ([checking the consistency of a file](/guides/troubleshooting/#checking-the-consistency-of-a-file)):
