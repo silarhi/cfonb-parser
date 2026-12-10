@@ -9,7 +9,7 @@
     },
     "dependencies": {
         "@astrojs/starlight": "^0.43.2",
-        "@silarhi/docs-kit": "^0.12.0",
+        "@silarhi/docs-kit": "^1.0.0",
         "astro": "^7.4.13"
     },
     "packageManager": "pnpm@12.27.0"
