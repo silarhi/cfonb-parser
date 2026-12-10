@@ -189,8 +189,8 @@ importers:
         specifier: ^0.43.2
         version: 0.43.2(astro@7.4.14(@types/node@26.6.11)(yaml@2.9.1))(supports-color@10.2.2)
       '@silarhi/docs-kit':
-        specifier: ^0.12.0
-        version: 0.12.0(@astrojs/markdown-satteri@0.4.10)(@astrojs/starlight@0.43.2(astro@7.4.14(@types/node@26.6.11)(yaml@2.9.1))(supports-color@10.2.2))(astro@7.4.14(@types/node@26.6.11)(yaml@2.9.1))(supports-color@10.2.2)
+        specifier: ^1.0.0
+        version: 1.0.0(@astrojs/markdown-satteri@0.4.10)(@astrojs/starlight@0.43.2(astro@7.4.14(@types/node@26.6.11)(yaml@2.9.1))(supports-color@10.2.2))(astro@7.4.14(@types/node@26.6.11)(yaml@2.9.1))(supports-color@10.2.2)
       astro:
         specifier: ^7.4.13
         version: 7.4.14(@types/node@26.6.11)(yaml@2.9.1)
@@ -926,8 +926,8 @@ packages:
     engines: {node: '>= 8.0.0'}
     hasBin: true
 
-  '@silarhi/docs-kit@0.12.0':
-    resolution: {integrity: sha512-feOYZjpuyA3jfMwjPdr0c4wIXvRNUgn6f5HoMwU9pkRtNURbjET9+ogbLRtCQoxYpkCvDwEJFHX6C6RGLeFE9A==}
+  '@silarhi/docs-kit@1.0.0':
+    resolution: {integrity: sha512-c1ZDSTaO1F1LjO/oB0zF83wS6biSwEkBDTrXclxtYVhpmXuG31wE5m80817TCiqczaRDrNiq9BH9UmUwh9FCcQ==}
     peerDependencies:
       '@astrojs/starlight': '>=0.42.0'
       astro: ^7.2.10
@@ -2812,7 +2812,7 @@ snapshots:
       fflate: 0.7.5
       string.prototype.codepointat: 0.2.1
 
-  '@silarhi/docs-kit@0.12.0(@astrojs/markdown-satteri@0.4.10)(@astrojs/starlight@0.43.2(astro@7.4.14(@types/node@26.6.11)(yaml@2.9.1))(supports-color@10.2.2))(astro@7.4.14(@types/node@26.6.11)(yaml@2.9.1))(supports-color@10.2.2)':
+  '@silarhi/docs-kit@1.0.0(@astrojs/markdown-satteri@0.4.10)(@astrojs/starlight@0.43.2(astro@7.4.14(@types/node@26.6.11)(yaml@2.9.1))(supports-color@10.2.2))(astro@7.4.14(@types/node@26.6.11)(yaml@2.9.1))(supports-color@10.2.2)':
     dependencies:
       '@astrojs/starlight': 0.43.2(astro@7.4.14(@types/node@26.6.11)(yaml@2.9.1))(supports-color@10.2.2)
       '@fontsource-variable/montserrat': 5.3.0
