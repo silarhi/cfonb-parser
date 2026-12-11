@@ -17,6 +17,12 @@
             "matchManagers": ["composer"],
             "matchDepTypes": ["require-dev"],
             "rangeStrategy": "bump"
+        },
+        {
+            "description": "The PHP floor is a support decision, not a dependency update",
+            "matchManagers": ["composer"],
+            "matchDepNames": ["php"],
+            "enabled": false
         }
     ]
 }

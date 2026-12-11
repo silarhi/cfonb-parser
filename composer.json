@@ -61,5 +61,9 @@
         },
         "bump-after-update": "dev",
         "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:coverage": "phpunit"
     }
 }
