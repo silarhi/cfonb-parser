@@ -15,7 +15,7 @@ archived `silarhi/cfonb-reader` web app was built on it. The default branch is `
 
 - **Language**: PHP 8.2+ (`>=8.2`), `ext-ctype` (`SepaInformation` uses `ctype_digit()`); no Composer dependency
 - **Dev**: PHPUnit `^11.5 || ^12.5 || ^13.4` (by PHP version), PHPStan (level max + strict-rules), Psalm
-  (`^5.26 || ^6.21 || ^7.30`, error level 1, `psalm_baseline.xml`), PHP CS Fixer, Rector (+ `rector/swiss-knife`),
+  (`^5.26 || ^6.21 || ^7.39`, error level 1, `psalm_baseline.xml`), PHP CS Fixer, Rector (+ `rector/swiss-knife`),
   composer-normalize, `dg/bypass-finals` (PHPUnit extension: tests mock the `final` classes)
 - **Docs**: Starlight with `@silarhi/docs-kit` in `docs/` (own `package.json` and lockfile)
 - **Git hooks**: husky + lint-staged at the root (Prettier on md/mdx/yml, PHP CS Fixer on `*.php`,
@@ -228,13 +228,13 @@ the enums, exception messages, the parsing rules.
 3. **`README.md`**: a landing page; touch its features list or quick start only when they change.
 4. **`CLAUDE.md`**: Repository Structure, Architecture Notes, Domain Exceptions.
 5. **`CHANGELOG.md`**: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every user-facing change gets an entry
-   under the next version, `## [6.8.0] - Unreleased` (next minor, next patch for fixes only, `7.0.0` for a BC break),
+   under the next version, `## [X.Y.Z] - Unreleased` (next minor, next patch for fixes only, next major for a BC break),
    never `[Unreleased]`. Prefix breaking changes with **BC break:** and say what users must change. Skip dependency
    bumps, CI and tooling changes.
 
 ## Releases
 
-Follow the `silarhi-package-release` skill. Tags have **no `v` prefix**: `X.Y.Z` (latest `6.7.1`; recent ones are
+Follow the `silarhi-package-release` skill. Tags have **no `v` prefix**: `X.Y.Z` (recent ones are
 lightweight, a few old ones such as `5.0.0` annotated), and GitHub release titles are `X.Y.Z` too. Date the CHANGELOG
 section and set its link line (`[X.Y.Z]: https://github.com/silarhi/cfonb-parser/compare/A.B.C...X.Y.Z`) in a
 `chore(release): X.Y.Z` commit on `6.x`, wait for CI, then create the tag with `gh release create X.Y.Z --target
