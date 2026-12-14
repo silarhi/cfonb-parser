@@ -22,8 +22,8 @@ the enums, exception messages, the parsing rules.
    library, and commit `docs/src/data/` (including `operation-codes.json`, dumped from `OperationCode`): the CI runs
    it with `--check`.
 3. **`README.md`**: a landing page; touch its features list or quick start only when they change.
-4. **`CLAUDE.md`**: Repository Structure, Architecture Notes, Domain Exceptions.
-   (Architecture Notes and Domain Exceptions now live in `.claude/rules/architecture.md` and `exceptions.md`.)
+4. **`CLAUDE.md`**: Repository Structure. Architecture Notes go in `.claude/rules/architecture.md`, Domain Exceptions in
+   `.claude/rules/exceptions.md`.
 5. **`CHANGELOG.md`**: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every user-facing change gets an entry
    under the next version, `## [X.Y.Z] - Unreleased` (next minor, next patch for fixes only, next major for a BC break),
    never `[Unreleased]`. Prefix breaking changes with **BC break:** and say what users must change. Skip dependency
