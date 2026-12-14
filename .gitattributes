@@ -12,4 +12,5 @@
 /pnpm-workspace.yaml    export-ignore
 /psalm_baseline.xml     export-ignore
 /renovate.json          export-ignore
+/.claude export-ignore
 /CLAUDE.md export-ignore
