@@ -30,7 +30,7 @@
         "ext-ctype": "*"
     },
     "require-dev": {
-        "dg/bypass-finals": "^1.11.1",
+        "dg/bypass-finals": "^1.11.2",
         "ergebnis/composer-normalize": "^2.59.0",
         "friendsofphp/php-cs-fixer": "^3.95.33",
         "phpstan/extension-installer": "^1.4.4",
